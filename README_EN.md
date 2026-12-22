@@ -4,6 +4,8 @@ Play on China servers with your international Infinity Nikki client, or vice ver
 
 Enables you to play on both servers with only one client, eliminating double disk space and network traffic.
 
+> Note: It only changes the way you log in, it does not, and cannot change your account's game server region (EU, US, Asia, etc.).
+
 [中文](README.md) | English
 
 ## Usage
@@ -33,8 +35,9 @@ Region parameter values:
 | --- | --- | --- |
 | CN | China official server | Infold Games account (CN) |
 | CNB | China (Bilibili) | Bilibili account |
-| CNS | China (Steam) | Steam account |
+| CNS | China (Steam) | Steam account without Infold account |
 | OS | International (Overseas) official server | Infold Games account (Global) |
+| OSS | International Steam | Steam account bound to an Infold account |
 
 By modifying this region parameter, the same client can log in through different channels or switch between the China and international servers.
 

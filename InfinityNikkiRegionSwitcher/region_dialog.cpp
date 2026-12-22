@@ -16,8 +16,9 @@ struct RegionOption {
 const RegionOption kOptions[] = {
     {L"CN", L"CN (国服官服, 叠纸账号登录)"},
     {L"CNB", L"CNB (国服哔哩哔哩)"},
-    {L"CNS", L"CNS (国服 Steam)"},
+    {L"CNS", L"CNS (国服 Steam, 不可绑定叠纸账号)"},
     {L"OS", L"OS (海外服, 叠纸海外账号登录)"},
+    {L"OSS", L"OSS (海外 Steam, 可绑海外叠纸账号)"},
 };
 
 constexpr int kOptionCount = static_cast<int>(sizeof(kOptions) / sizeof(kOptions[0]));
@@ -187,14 +188,14 @@ int ShowRegionDialog(HINSTANCE instance, int defaultIndex) {
     AddDialogItem(
         ptr,
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON,
-        136, 100, 52, 14,
+        136, 102, 52, 14,
         IDOK,
         0x0080,
         L"确定");
     AddDialogItem(
         ptr,
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
-        194, 100, 52, 14,
+        194, 102, 52, 14,
         IDCANCEL,
         0x0080,
         L"取消");

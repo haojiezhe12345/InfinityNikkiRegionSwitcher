@@ -16,7 +16,7 @@ namespace {
 
 constexpr wchar_t kDialogTitle[] = L"选择想要游玩的游戏区服";
 constexpr int kIdRadioFirst = 1001;
-constexpr int kIdRadioLast = 1004;
+constexpr int kIdRadioLast = 1005;
 
 bool g_allPassed = true;
 int g_tempFileCounter = 0;
@@ -270,7 +270,7 @@ DWORD WINAPI DialogWatcherThread(LPVOID parameter) {
                 }
                 action->defaultMatched = (checkedId == kIdRadioFirst + action->expectedDefault);
 
-                if (action->selectIndex >= 0 && action->selectIndex < 4) {
+                if (action->selectIndex >= 0 && action->selectIndex < 5) {
                     const int radioId = kIdRadioFirst + action->selectIndex;
                     HWND radio = GetDlgItem(dialog, radioId);
                     if (radio != nullptr) {
@@ -422,7 +422,8 @@ bool TestCreateProcessHook(const std::wstring& exePath) {
     const bool r2 = RunHookCase(exePath, L"CNB", 1, -1, L"CNB");
     const bool r3 = RunHookCase(exePath, L"CNS", 2, 3, L"OS");
     const bool r4 = RunHookCase(exePath, L"OS", 3, 0, L"CN");
-    return r1 && r2 && r3 && r4;
+    const bool r5 = RunHookCase(exePath, L"OSS", 4, 3, L"OS");
+    return r1 && r2 && r3 && r4 && r5;
 }
 
 int RunChildMode(const wchar_t* logPath) {
