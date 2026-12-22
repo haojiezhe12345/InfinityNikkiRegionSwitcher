@@ -209,11 +209,35 @@ struct DialogActionResult {
     bool actionSent = false;
 };
 
+BOOL CALLBACK FindOwnDialogProc(HWND window, LPARAM parameter) {
+    DWORD windowPid = 0;
+    GetWindowThreadProcessId(window, &windowPid);
+    if (windowPid != GetCurrentProcessId()) {
+        return TRUE;
+    }
+    wchar_t className[64] = {};
+    wchar_t title[128] = {};
+    if (GetClassNameW(window, className, 64) == 0 || wcscmp(className, L"#32770") != 0) {
+        return TRUE;
+    }
+    if (GetWindowTextW(window, title, 128) == 0 || wcscmp(title, kDialogTitle) != 0) {
+        return TRUE;
+    }
+    *reinterpret_cast<HWND*>(parameter) = window;
+    return FALSE;
+}
+
+HWND FindOwnDialog() {
+    HWND result = nullptr;
+    EnumWindows(FindOwnDialogProc, reinterpret_cast<LPARAM>(&result));
+    return result;
+}
+
 DWORD WINAPI DialogWatcherThread(LPVOID parameter) {
     DialogActionResult* action = static_cast<DialogActionResult*>(parameter);
     const ULONGLONG start = GetTickCount64();
     while (GetTickCount64() - start < 15000) {
-        HWND dialog = FindWindowW(L"#32770", kDialogTitle);
+        HWND dialog = FindOwnDialog();
         if (dialog != nullptr) {
             DWORD windowPid = 0;
             GetWindowThreadProcessId(dialog, &windowPid);
