@@ -9,9 +9,11 @@
 
 ## 使用方法
 
-在 Release 中下载 `version.dll`，放置在与 `InfinityNikki.exe` 同目录下
+1. [在 Releases 中下载 `version.dll`](https://github.com/haojiezhe12345/InfinityNikkiRegionSwitcher/releases/latest/download/version.dll)，放置在与 `InfinityNikki.exe` 同目录下  
+   ![](Screenshots/place.png)  
 
-然后启动游戏, 就会弹窗询问选择区服
+2. 然后启动游戏, 就会弹窗询问选择区服  
+   ![](Screenshots/dialog.png)
 
 ## 工作原理
 
