@@ -31,3 +31,8 @@ hook `CreateProcessW`, 当此函数被调用时, 显示一个窗口:
 - 确保对系统原始 `version.dll` 的调用是正确的
 - 确保 `CreateProcessW` 可以被正常 hook 并且能正确修改启动参数, 并且能正确获得返回值和 lpProcessInformation
 
+如果 `ida-pro` MCP 可用, 可以看一下 `InfinityNikki.exe` 拉起进程的实现, 并尝试使用真实程序进行测试验证
+
+# 注意事项
+
+hook `CreateProcessW` 之后显示主窗口时, 注意主线程阻塞可能导致未响应
