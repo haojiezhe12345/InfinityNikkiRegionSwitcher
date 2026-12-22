@@ -141,7 +141,7 @@ int ShowRegionDialog(HINSTANCE instance, int defaultIndex) {
 
     // DLGTEMPLATE
     constexpr DWORD dialogStyle =
-        WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_CENTER;
+        WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_CENTER | DS_SETFONT;
     WriteDword(ptr, dialogStyle);
     WriteDword(ptr, 0); // dwExtendedStyle
     constexpr WORD itemCount = 1 + kOptionCount + 2;
@@ -154,6 +154,10 @@ int ShowRegionDialog(HINSTANCE instance, int defaultIndex) {
     WriteWord(ptr, 0); // 无菜单
     WriteWord(ptr, 0); // 默认对话框类
     WriteString(ptr, kDialogTitle);
+
+    // DS_SETFONT 模板附加字段: 字号 + 字体名
+    WriteWord(ptr, 9);
+    WriteString(ptr, L"Microsoft YaHei"); // 微软雅黑
 
     // 提示文本
     AddDialogItem(
