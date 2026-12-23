@@ -794,6 +794,21 @@ BOOL WINAPI HookCreateProcessW(
     }
 
     const CommandLineRegionInfo info = AnalyzeCommandLine(commandLine);
+    if (!info.found) {
+        // 没有区服参数时不询问, 直接传递原命令行
+        return g_originalCreateProcessW(
+            lpApplicationName,
+            lpCommandLine,
+            lpProcessAttributes,
+            lpThreadAttributes,
+            bInheritHandles,
+            dwCreationFlags,
+            lpEnvironment,
+            lpCurrentDirectory,
+            lpStartupInfo,
+            lpProcessInformation);
+    }
+
     const int selectedIndex = ShowRegionDialog(g_instance, info.defaultIndex);
 
     if (selectedIndex < 0) {

@@ -203,6 +203,7 @@ bool TestVersionProxy() {
 struct DialogActionResult {
     int expectedDefault = 0;
     int selectIndex = -1; // <0 表示点击取消
+    bool expectNoDialog = false;
     volatile LONG done = 0;
     bool dialogFound = false;
     bool defaultMatched = false;
@@ -236,7 +237,8 @@ HWND FindOwnDialog() {
 DWORD WINAPI DialogWatcherThread(LPVOID parameter) {
     DialogActionResult* action = static_cast<DialogActionResult*>(parameter);
     const ULONGLONG start = GetTickCount64();
-    while (GetTickCount64() - start < 15000) {
+    const ULONGLONG waitLimit = action->expectNoDialog ? 1000 : 15000;
+    while (GetTickCount64() - start < waitLimit) {
         HWND dialog = FindOwnDialog();
         if (dialog != nullptr) {
             DWORD windowPid = 0;
@@ -260,6 +262,15 @@ DWORD WINAPI DialogWatcherThread(LPVOID parameter) {
                 }
 
                 action->dialogFound = true;
+
+                if (action->expectNoDialog) {
+                    HWND cancelButton = GetDlgItem(dialog, IDCANCEL);
+                    if (cancelButton != nullptr) {
+                        SendMessageW(cancelButton, BM_CLICK, 0, 0);
+                    }
+                    InterlockedExchange(&action->done, 1);
+                    return 0;
+                }
 
                 int checkedId = 0;
                 for (int i = kIdRadioFirst; i <= kIdRadioLast; ++i) {
@@ -415,6 +426,96 @@ bool RunHookCase(
     return g_allPassed;
 }
 
+bool RunNoRegionCase(const std::wstring& exePath) {
+    wprintf(L"--- case without -CurrentPackageArea parameter ---\n");
+    const std::wstring logPath = GetTempFilePath();
+    DeleteFileW(logPath.c_str());
+
+    std::wstring commandLine;
+    commandLine += L"\"";
+    commandLine += exePath;
+    commandLine += L"\" --child \"";
+    commandLine += logPath;
+    commandLine += L"\" -NotInstalled -SkipLauncherTokenCheck";
+
+    std::vector<wchar_t> commandLineBuffer(commandLine.begin(), commandLine.end());
+    commandLineBuffer.push_back(L'\0');
+
+    STARTUPINFOW startupInfo{};
+    startupInfo.cb = sizeof(startupInfo);
+    PROCESS_INFORMATION processInfo{};
+
+    DialogActionResult action;
+    action.expectNoDialog = true;
+
+    HANDLE watcherThread = CreateThread(nullptr, 0, DialogWatcherThread, &action, 0, nullptr);
+    if (watcherThread == nullptr) {
+        Check(false, L"create dialog watcher thread");
+        return false;
+    }
+
+    const BOOL created = CreateProcessW(
+        nullptr,
+        commandLineBuffer.data(),
+        nullptr,
+        nullptr,
+        FALSE,
+        CREATE_NO_WINDOW,
+        nullptr,
+        nullptr,
+        &startupInfo,
+        &processInfo);
+
+    const DWORD watcherWait = WaitForSingleObject(watcherThread, 5000);
+    CloseHandle(watcherThread);
+
+    Check(created != FALSE, L"CreateProcessW returns TRUE");
+    if (!created) {
+        DeleteFileW(logPath.c_str());
+        return false;
+    }
+
+    Check(watcherWait == WAIT_OBJECT_0, L"dialog watcher finished");
+    Check(!action.dialogFound, L"no region dialog is displayed without -CurrentPackageArea");
+
+    Check(
+        processInfo.hProcess != nullptr && processInfo.hProcess != INVALID_HANDLE_VALUE &&
+            processInfo.hThread != nullptr && processInfo.hThread != INVALID_HANDLE_VALUE,
+        L"PROCESS_INFORMATION handles are valid");
+    Check(
+        processInfo.dwProcessId != 0 &&
+            GetProcessId(processInfo.hProcess) == processInfo.dwProcessId,
+        L"PROCESS_INFORMATION process id is valid");
+
+    const DWORD waitResult = WaitForSingleObject(processInfo.hProcess, 15000);
+    DWORD exitCode = 1;
+    if (waitResult == WAIT_OBJECT_0) {
+        GetExitCodeProcess(processInfo.hProcess, &exitCode);
+    }
+    CloseHandle(processInfo.hThread);
+    CloseHandle(processInfo.hProcess);
+
+    Check(waitResult == WAIT_OBJECT_0 && exitCode == 0, L"child process finished successfully");
+
+    std::wstring childCommandLine;
+    const bool readOk = ReadTextFileUtf8(logPath, childCommandLine);
+    DeleteFileW(logPath.c_str());
+    Check(readOk, L"child recorded its command line");
+
+    if (readOk) {
+        Check(
+            childCommandLine.find(L"-CurrentPackageArea") == std::wstring::npos,
+            L"child command line has no region parameter added");
+        Check(
+            FileContains(childCommandLine, L"--child") &&
+                FileContains(childCommandLine, L"-NotInstalled") &&
+                FileContains(childCommandLine, L"-SkipLauncherTokenCheck"),
+            L"original command line is passed through unchanged");
+    }
+
+    return g_allPassed;
+}
+
 bool TestCreateProcessHook(const std::wstring& exePath) {
     wprintf(L"=== Testing CreateProcessW hook ===\n");
 
@@ -423,7 +524,8 @@ bool TestCreateProcessHook(const std::wstring& exePath) {
     const bool r3 = RunHookCase(exePath, L"CNS", 2, 3, L"OS");
     const bool r4 = RunHookCase(exePath, L"OS", 3, 0, L"CN");
     const bool r5 = RunHookCase(exePath, L"OSS", 4, 3, L"OS");
-    return r1 && r2 && r3 && r4 && r5;
+    const bool r6 = RunNoRegionCase(exePath);
+    return r1 && r2 && r3 && r4 && r5 && r6;
 }
 
 int RunChildMode(const wchar_t* logPath) {
