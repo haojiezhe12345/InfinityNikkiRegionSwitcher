@@ -524,8 +524,9 @@ bool TestCreateProcessHook(const std::wstring& exePath) {
     const bool r3 = RunHookCase(exePath, L"CNS", 2, 3, L"OS");
     const bool r4 = RunHookCase(exePath, L"OS", 3, 0, L"CN");
     const bool r5 = RunHookCase(exePath, L"OSS", 4, 3, L"OS");
-    const bool r6 = RunNoRegionCase(exePath);
-    return r1 && r2 && r3 && r4 && r5 && r6;
+    const bool r6 = RunHookCase(exePath, L"UNKNOWN", 0, 1, L"CNB");
+    const bool r7 = RunNoRegionCase(exePath);
+    return r1 && r2 && r3 && r4 && r5 && r6 && r7;
 }
 
 int RunChildMode(const wchar_t* logPath) {

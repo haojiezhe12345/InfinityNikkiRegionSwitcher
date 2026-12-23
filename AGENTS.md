@@ -31,7 +31,9 @@ hook `CreateProcessW`, 当此函数被调用时, 显示一个窗口:
 `InfinityNikkiRegionSwitcher.Test` 是测试项目, 编译出一个 exe 用于测试 `version.dll` 是否预期工作:
 - 确保对系统原始 `version.dll` 的调用是正确的
 - 确保 `CreateProcessW` 可以被正常 hook 并且能正确修改启动参数, 并且能正确获得返回值和 `lpProcessInformation`
-- 边界条件: 如果 `CreateProcessW` 不包含 `-CurrentPackageArea` 参数, 则不弹窗询问, 直接传递原命令行
+- 边界条件:
+  - 如果 `CreateProcessW` 不包含 `-CurrentPackageArea` 参数, 则不弹窗询问, 直接传递原命令行
+  - 传入的 `-CurrentPackageArea` 未命中任何一个已知区服参数时, 是否会选择默认值兜底
 
 如果 `ida-pro` MCP 可用, 可以看一下 `InfinityNikki.exe` 拉起进程的实现, 并尝试使用真实程序进行测试验证
 
