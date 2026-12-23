@@ -1,11 +1,14 @@
 ﻿# Infinity Nikki Region Switcher
 
+中文 | [English](README_EN.md)
+
 无限暖暖换区工具 (PC端)
 
 在**同一个游戏客户端**登录 **国服, B服, Steam服, 甚至海外服**  
 使多渠道玩家仅需**保留一份游戏客户端**, 节省磁盘空间和更新时消耗的网络流量
 
-中文 | [English](README_EN.md)
+本项目实现同一启动器, 同一客户端登录不同区服账号  
+另有方案: [在不同启动器共用同一份资源文件的方法](Docs/share_resources_across_launchers_zh.md)
 
 ## 使用方法
 
@@ -42,7 +45,7 @@
 
 经对比: 国服官服, B服, Steam服的 `X6Game-Win64-Shipping.exe` 完全相同, 且 `X6Game\Plugins` 文件夹都同时存在哔哩哔哩SDK, `Engine\Binaries\ThirdParty` 也包含 Steamworks `steam_api64.dll`, 为一个客户端使用不同登录渠道奠定了理论基础
 
-虽然海外服 `X6Game-Win64-Shipping.exe` 与国服存在差异, 但经测试, 传入海外启动参数也可以实现海外叠纸账号和谷歌等第三方渠道登录
+虽然海外服 `X6Game-Win64-Shipping.exe` 与国服存在差异, 但经测试, 国服端传入海外启动参数也可以实现海外叠纸账号和谷歌等第三方渠道登录
 
 ## 常见问题
 

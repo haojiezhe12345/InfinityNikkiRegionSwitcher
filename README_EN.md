@@ -1,12 +1,15 @@
 ﻿# Infinity Nikki Region Switcher
 
+[中文](README.md) | English
+
 Play on China servers with your international Infinity Nikki client, or vice versa. PC clients only.
 
 Enables you to **play on both servers with only one client**, eliminating double disk space and network traffic.
 
 > Note: It only changes the way you log in, it does not, and cannot change your account's game server region (EU, US, Asia, etc.).
 
-[中文](README.md) | English
+This project aims to log in to different servers in one launcher and client.  
+There's an alternative way: [To share the 150GB+ resources across different launchers](Docs/share_resources_across_launchers_en.md).
 
 ## Usage
 
@@ -33,17 +36,19 @@ Possible region values are:
 
 | Value | Region | Account |
 | --- | --- | --- |
-| CN | China official server | Infold (Paper) Games account (CN) |
+| CN | China official server | Papergames account (Infold CN) |
 | CNB | China (Bilibili) | Bilibili account |
-| CNS | China (Steam) | Steam account without Infold account |
+| CNS | China (Steam) | Steam account without Papergames account |
 | OS | International (Overseas) official server | Infold Games account (Global) |
 | OSS | International Steam | Steam account bound to an Infold account |
+
+> To international users who don't know: Infold Games in China is called Papergames. Unlike international official client that allows you to log in with Google or bind Steam to your Infold account, you can't log in with Papergames account in BiliBili or Steam client because the payment methods are isolated.
 
 **By modifying this region parameter, the same client can log in through different channels or switch between the China and international servers.**
 
 As compared, the `X6Game-Win64-Shipping.exe` binaries from the China official server, Bilibili server, and Steam server are all identical. The `X6Game\Plugins` folder contains the Bilibili SDK in all of them, and `Engine\Binaries\ThirdParty` also includes the Steamworks `steam_api64.dll`. This provides the basis for using different login channels with one client.
 
-Although the China version `X6Game-Win64-Shipping.exe` differs from the international, testing shows that passing the CN region parameters still allows you to login with Infold CN or BiliBili account.
+Although the `X6Game-Win64-Shipping.exe` binaries between China and international differ, it is tested that passing the CN region parameters to the international client still allows you to login with Papergames or BiliBili account.
 
 ## FAQ
 
@@ -68,7 +73,7 @@ Although the China version `X6Game-Win64-Shipping.exe` differs from the internat
 
 - **Will it clear logged-in accounts?**  
   No. When switching between the China and international servers, login may fail, but accounts will not be cleared. See the known issues below.  
-  By the way, when logging in to the Bilibili server, you can enter the game directly after the Bilibili account login succeeds. After switching back to the official server, the Infold Games account will still log in automatically. The same applies to the Steam server.
+  By the way, when logging in to the Bilibili server, you can enter the game directly after the Bilibili account login succeeds. After switching back to the official server, the Infold/Papergames account will still logs in automatically. The same applies to the Steam server.
 
 - **Will I get banned?**  
   The probability is extremely low. The `InfinityNikki.exe` injected by this tool is not inside the anti-cheat protected process. The protected process is `X6Game-Win64-Shipping.exe`, and this plugin does not modify or inject anything into it.  
