@@ -12,8 +12,10 @@
 
 ## 使用方法
 
-1. [在 Releases 中下载 `version.dll`](https://github.com/haojiezhe12345/InfinityNikkiRegionSwitcher/releases/latest/download/version.dll)，放置在与 `InfinityNikki.exe` 同目录下  
+1. [在 Releases 中下载 `version.dll`](https://github.com/haojiezhe12345/InfinityNikkiRegionSwitcher/releases/latest/download/version.dll)，**放置在与 `InfinityNikki.exe` 同目录下**  
    ![](Screenshots/place.png)  
+   注意: **不是**放在启动器目录下!  
+   ![](Screenshots/place_wrong.png)  
 
 2. 然后启动游戏, 就会弹窗询问选择区服  
    ![](Screenshots/dialog.png)
@@ -48,6 +50,10 @@
 虽然海外服 `X6Game-Win64-Shipping.exe` 与国服存在差异, 但经测试, 国服端传入海外启动参数也可以实现海外叠纸账号和谷歌等第三方渠道登录
 
 ## 常见问题
+
+- **为什么没有弹出区服选择窗口?**  
+  请检查 `version.dll` 是否放在正确的文件夹, 应该和 `InfinityNikki.exe` 放在一起, 而不是 `launcher.exe`  
+  留意是否有杀毒软件拦截提示, 如有, 请放行
 
 - **需要下载官服客户端才能使用吗?**  
   不需要, 只要有任意渠道的客户端, 都可以实现跨渠道登录, 甚至跨国服/海外服登录  

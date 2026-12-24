@@ -13,8 +13,10 @@ There's an alternative way: [To share the 150GB+ resources across different laun
 
 ## Usage
 
-1. [Download `version.dll` from Releases](https://github.com/haojiezhe12345/InfinityNikkiRegionSwitcher/releases/latest/download/version.dll) and place it in the same directory as `InfinityNikki.exe`  
+1. [Download `version.dll` from Releases](https://github.com/haojiezhe12345/InfinityNikkiRegionSwitcher/releases/latest/download/version.dll) and **place it in the same directory as `InfinityNikki.exe`**  
    ![](Screenshots/place.png)  
+   Note: **Do not** place it under the launcher directory!  
+   ![](Screenshots/place_wrong.png)  
 
 2. Then launch the game. A dialog will appear asking you to select a region.  
    ![](Screenshots/dialog.png)
@@ -51,6 +53,10 @@ As compared, the `X6Game-Win64-Shipping.exe` binaries from the China official se
 Although the `X6Game-Win64-Shipping.exe` binaries between China and international differ, it is tested that passing the CN region parameters to the international client still allows you to login with Papergames or BiliBili account.
 
 ## FAQ
+
+- **Why the region select dialog does not appear?**  
+  Check whether you've put `version.dll` in the correct directory. It should be placed together with `InfinityNikki.exe`, not `launcher.exe`.  
+  If any antivirus software blocks it, unblock it manually.
 
 - **Do I need to download the official-server client to use this?**  
   No. Any channel's client can be used for cross-channel login, or even cross-region login between China and international servers.  
